@@ -8,27 +8,27 @@
   </div>
 </template>
 <style scoped>
-.page { 
+.page {
   position: relative;
   height: 100%;
   width: 100%;
 }
 
 .content {
-   width: 100%;
+  width: 100%;
 }
 
 .wrapper {
   position: relative;
-  width: 100%; 
-  height: 100%; 
-  padding: 0; 
-  overflow-y: scroll; 
-  overflow-x: hidden; 
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow-y: scroll;
+  overflow-x: hidden;
 }
 
-.page::after { 
-  content:'';
+.page::after {
+  content: '';
   position: absolute;
   z-index: -1;
   height: calc(100% - 20px);
@@ -39,23 +39,23 @@
 }
 
 .wrapper::-webkit-scrollbar {
-    display: block;
-    width: 5px;
+  display: block;
+  width: 5px;
 }
 .wrapper::-webkit-scrollbar-track {
-    background: transparent;
+  background: transparent;
 }
 .wrapper::-webkit-scrollbar-thumb {
-    background-color: red;
-    border-right: none;
-    border-left: none;
+  background-color: red;
+  border-right: none;
+  border-left: none;
 }
 .wrapper::-webkit-scrollbar-track-piece:end {
-    background: transparent;
-    margin-bottom: 10px; 
+  background: transparent;
+  margin-bottom: 10px;
 }
 .wrapper::-webkit-scrollbar-track-piece:start {
-    background: transparent;
-    margin-top: 10px;
+  background: transparent;
+  margin-top: 10px;
 }
 </style>

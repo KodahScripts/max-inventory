@@ -5,20 +5,20 @@
 </template>
 
 <script setup lang="ts">
-  import { Trash } from 'lucide-vue-next'
+import { Trash } from 'lucide-vue-next'
 
-  import { useInventoryStore } from '../stores/inventory.ts'
+import { useInventoryStore } from '../stores/inventory.ts'
 
-  const props = defineProps<{
-    uid: string;
-  }>()
+const props = defineProps<{
+  uid: string
+}>()
 
-  const inventoryStore = useInventoryStore()
-  const { deleteVehicle } = inventoryStore
+const inventoryStore = useInventoryStore()
+const { deleteVehicle } = inventoryStore
 </script>
 
 <style scoped>
-  .delete-btn {
-    text-align: center;
-  }
+.delete-btn {
+  text-align: center;
+}
 </style>

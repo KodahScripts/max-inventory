@@ -1,48 +1,48 @@
 import { ref, computed, type Ref } from 'vue'
 import { defineStore } from 'pinia'
-  
+
 export interface Vehicle {
-  uid: string;
-  year: number;
-  brand: string;
-  model: string;
-  vin: string;
-  odo: number;
-  cost: number;
-  price: number;
+  uid: string
+  year: number
+  brand: string
+  model: string
+  vin: string
+  odo: number
+  cost: number
+  price: number
 }
 
 const exampleVehicles = [
   {
-    uid: "0166548",
+    uid: '0166548',
     year: 2018,
-    brand: "Mazda",
-    model: "CRX",
-    vin: "JM3KE2BE4D0166548",
+    brand: 'Mazda',
+    model: 'CRX',
+    vin: 'JM3KE2BE4D0166548',
     odo: 76523,
     cost: 10000,
-    price: 14500
+    price: 14500,
   },
   {
-    uid:"A187621",
+    uid: 'A187621',
     year: 2012,
-    brand: "Honda",
-    model: "Accord",
-    vin: "1HGCP2F32CA187621",
+    brand: 'Honda',
+    model: 'Accord',
+    vin: '1HGCP2F32CA187621',
     odo: 120823,
     cost: 5000,
-    price: 8500
+    price: 8500,
   },
   {
-    uid: "X933088",
+    uid: 'X933088',
     year: 2020,
-    brand: "Toyota",
-    model: "Tundra",
-    vin: "5TFDY5F19LX933088",
+    brand: 'Toyota',
+    model: 'Tundra',
+    vin: '5TFDY5F19LX933088',
     odo: 65523,
     cost: 9000,
-    price: 15500
-  } 
+    price: 15500,
+  },
 ]
 
 export const useInventoryStore = defineStore('inventory', () => {
@@ -55,7 +55,7 @@ export const useInventoryStore = defineStore('inventory', () => {
   }
 
   function deleteVehicle(uid: string) {
-    vehicles.value = vehicles.value.filter(vehicle => vehicle.uid != uid)
+    vehicles.value = vehicles.value.filter((vehicle) => vehicle.uid != uid)
   }
 
   return { vehicles, selectedVehicle, addVehicle, deleteVehicle }
