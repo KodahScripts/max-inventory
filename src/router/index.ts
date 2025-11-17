@@ -8,14 +8,14 @@ const router = createRouter({
     {
       path: '/',
       name: 'Home',
-      component: Home
+      component: Home,
     },
     {
       path: '/add',
       name: 'Add',
-      component: AddVehicle
-    }
-],
+      component: AddVehicle,
+    },
+  ],
 })
 
 export default router

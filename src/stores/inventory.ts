@@ -12,6 +12,9 @@ export interface Vehicle {
   price: number
 }
 
+type EditVehicleById = Partial<Vehicle> & Pick<Vehicle, 'uid'>
+type VehicleOptions = Omit<Vehicle, 'uid'>
+
 const exampleVehicles = [
   {
     uid: '0166548',
@@ -50,6 +53,10 @@ export const useInventoryStore = defineStore('inventory', () => {
 
   const selectedVehicle: Ref<Vehicle> = ref(null)
 
+  function getVehicle(uid: string): Vehicle {
+    return vehicles.value.filter((vehicle) => vehicle.uid === uid)[0]
+  }
+
   function addVehicle(newVehicle: Vehicle) {
     vehicles.value.push(newVehicle)
   }
@@ -58,5 +65,12 @@ export const useInventoryStore = defineStore('inventory', () => {
     vehicles.value = vehicles.value.filter((vehicle) => vehicle.uid != uid)
   }
 
-  return { vehicles, selectedVehicle, addVehicle, deleteVehicle }
+  function editVehicle(vehicleChanges: EditVehicleById) {
+    const prevData: Vehicle = getVehicle(vehicleChanges.uid)
+    const changes: VehicleOptions = vehicleChanges
+    let vehicle: Vehicle = getVehicle(vehicleChanges.uid)
+    vehicle = { ...prevData, ...changes }
+  }
+
+  return { vehicles, selectedVehicle, getVehicle, addVehicle, deleteVehicle, editVehicle }
 })

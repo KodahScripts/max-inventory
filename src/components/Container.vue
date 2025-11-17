@@ -8,7 +8,7 @@
   </div>
 </template>
 <style scoped>
-.page {
+/*.page {
   position: relative;
   height: 100%;
   width: 100%;
@@ -57,5 +57,5 @@
 .wrapper::-webkit-scrollbar-track-piece:start {
   background: transparent;
   margin-top: 10px;
-}
+}*/
 </style>

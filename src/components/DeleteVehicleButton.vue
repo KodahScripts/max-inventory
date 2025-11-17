@@ -18,7 +18,7 @@ const { deleteVehicle } = inventoryStore
 </script>
 
 <style scoped>
-.delete-btn {
+/*.delete-btn {
   text-align: center;
-}
+}*/
 </style>
